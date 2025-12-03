@@ -8,6 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const chatContainer = document.getElementById('chatContainer');
+    if (chatContainer) {
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
     // --- GLOBAL: Modal System ---
     const overlay = document.querySelector('.modal-overlay');
     const modals = document.querySelectorAll('.modal');
@@ -52,21 +56,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    document.querySelectorAll('.btn-edit').forEach(btn => {
-        btn.addEventListener('click', function() {
-            const row = this.closest('tr');
-            const name = row.querySelector('.p-name').innerText.trim();
-            const price = row.querySelector('.p-price').innerText.replace('₱','').trim();
-            const stock = row.querySelector('.p-stock').innerText.trim();
 
-            document.querySelector('#addProductModal .modal-title').innerText = "Edit Product";
-            document.querySelector('input[name="p_name"]').value = name;
-            document.querySelector('input[name="p_price"]').value = price;
-            document.querySelector('input[name="p_stock"]').value = stock;
-            
-            openModal('addProductModal');
-        });
-    });
 
     const btnSaveProduct = document.getElementById('btnSaveProduct');
     if(btnSaveProduct) {
@@ -171,23 +161,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
 
             openModal('viewOrderModal');
-        });
-    });
-
-    document.querySelectorAll('.btn-ship').forEach(btn => {
-        btn.addEventListener('click', function() {
-            if(confirm("Mark order as Shipped?")) {
-                const row = this.closest('tr');
-                const badges = row.querySelectorAll('.badge');
-                if(badges.length > 1) {
-                    badges[1].className = 'badge';
-                    badges[1].style.background = '#bfdbfe';
-                    badges[1].style.color = '#1e40af';
-                    badges[1].innerText = 'Shipped';
-                }
-                this.remove();
-                alert("Order status updated to Shipped.");
-            }
         });
     });
 

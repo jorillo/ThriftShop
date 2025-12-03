@@ -8,6 +8,12 @@
     <button class="btn-sm">Export Data</button>
 </div>
 
+@if(session('success'))
+<div style="background:#dcfce7; color:#166534; padding:15px; border-radius:8px; margin-bottom:20px;">
+    {{ session('success') }}
+</div>
+@endif
+
 <div class="table-wrapper">
     <div class="table-header">
         <h3>Active & Suspended Shops</h3>
@@ -18,30 +24,38 @@
             <tr>
                 <th>Shop Name</th>
                 <th>Owner</th>
-                <th>Total Sales</th>
                 <th>Status</th>
                 <th>Action</th>
             </tr>
         </thead>
         <tbody>
+            @forelse($sellers as $seller)
             <tr>
-                <td><strong>Retro Corner</strong></td>
-                <td>Maria C.</td>
-                <td>₱45,000</td>
-                <td><span class="badge success">Active</span></td>
+                <td><strong>{{ $seller->shop_name }}</strong></td>
+                <td>{{ $seller->name }}</td>
                 <td>
-                    <button class="btn-sm btn-reject btn-toggle-status">Suspend</button>
+                    @if($seller->status == 'approved')
+                        <span class="badge success">Active</span>
+                    @else
+                        <span class="badge danger">Suspended</span>
+                    @endif
+                </td>
+                <td>
+                    <form action="{{ route('admin.toggle', $seller->id) }}" method="POST">
+                        @csrf
+                        <button type="submit" class="btn-sm {{ $seller->status == 'approved' ? 'btn-reject' : 'btn-approve' }}">
+                            {{ $seller->status == 'approved' ? 'Suspend' : 'Activate' }}
+                        </button>
+                    </form>
                 </td>
             </tr>
+            @empty
             <tr>
-                <td><strong>Urban Thrift</strong></td>
-                <td>Sam K.</td>
-                <td>₱0</td>
-                <td><span class="badge danger">Suspended</span></td>
-                <td>
-                    <button class="btn-sm btn-approve btn-toggle-status">Activate</button>
+                <td colspan="4" style="text-align:center; padding:30px; color:#888;">
+                    No active sellers found.
                 </td>
             </tr>
+            @endforelse
         </tbody>
     </table>
 </div>

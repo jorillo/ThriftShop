@@ -1,21 +1,21 @@
 @extends('layouts.admin')
 
-@section('title', 'Financial Reports')
+@section('title', 'Reports')
 
 @section('content')
-<header class="header">
+<div class="header">
     <h1 class="page-title">Financial Reports</h1>
-</header>
+</div>
 
 <div class="stats-grid">
     <div class="card">
         <div class="stat-label">Gross Volume</div>
-        <div class="stat-value">₱540,200</div>
-        <div class="text-xs text-muted mt-1">Total transaction value</div>
+        <div class="stat-value">₱{{ number_format($grossVolume, 2) }}</div>
+        <div class="text-xs text-muted mt-1">Total transaction value (Delivered)</div>
     </div>
     <div class="card">
         <div class="stat-label">Net Commission</div>
-        <div class="stat-value text-primary">₱54,020</div>
+        <div class="stat-value text-primary">₱{{ number_format($netCommission, 2) }}</div>
         <div class="text-xs text-muted mt-1">Platform earnings (10%)</div>
     </div>
 </div>
@@ -29,18 +29,22 @@
             <tr>
                 <th>Month</th>
                 <th>New Sellers</th>
-                <th>New Buyers</th>
                 <th>Gross Volume</th>
                 <th>Status</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>November 2025</td>
-                <td>12</td>
-                <td>145</td>
-                <td>₱124,000</td>
-                <td><span class="badge success">On Track</span></td>
+                <td>{{ now()->format('F Y') }} (Current)</td>
+                <td>{{ $newSellers }}</td>
+                <td>₱{{ number_format($currentMonthSales, 2) }}</td>
+                <td><span class="badge success">Active</span></td>
+            </tr>
+            <tr>
+                <td>{{ now()->subMonth()->format('F Y') }}</td>
+                <td>--</td>
+                <td>--</td>
+                <td><span class="badge" style="background:#eee; color:#666;">Closed</span></td>
             </tr>
         </tbody>
     </table>

@@ -44,9 +44,28 @@ a { text-decoration: none; color: inherit; transition: 0.2s; }
 
 .help-text { font-size: 11px; color: var(--muted); margin-top: 5px; }
 
-/* --- Seller Section (Hidden by default) --- */
-.seller-section { display: none; background: #f8fafc; padding: 15px; border-radius: 12px; border: 1px solid var(--line); margin-bottom: 20px; text-align: left; }
-.seller-section.active { display: block; }
+/* --- Seller Section (Hidden by Default Logic) --- */
+#sellerFields, .seller-section {
+    display: none !important; /* CRITICAL: Force hide initially */
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    margin-bottom: 20px;
+    text-align: left;
+    margin-top: 15px;
+}
+
+#sellerFields.active, .seller-section.active {
+    display: block !important; /* CRITICAL: Show when active */
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .seller-header { margin-bottom: 15px; color: var(--primary); font-size: 14px; font-weight: 700; }
 
 /* --- Buttons --- */

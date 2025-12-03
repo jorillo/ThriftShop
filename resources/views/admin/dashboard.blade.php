@@ -5,30 +5,23 @@
 @section('content')
 <header class="header">
     <h1 class="page-title">Admin Overview</h1>
-    <div class="user-menu">
-        <div class="text-right mr-2">
-            <div class="font-bold text-sm">Super Admin</div>
-            <div class="text-xs text-muted">System Access</div>
-        </div>
-        <div class="avatar">A</div>
-    </div>
 </header>
 
 <div class="stats-grid">
     <div class="card admin-card">
         <div class="stat-label">Total Users</div>
-        <div class="stat-value">1,240</div>
-        <div class="text-muted text-xs mt-1">+45 today</div>
+        <div class="stat-value">{{ $totalUsers }}</div>
+        <div class="text-muted text-xs mt-1">Registered accounts</div>
     </div>
     <div class="card admin-card">
         <div class="stat-label">Active Sellers</div>
-        <div class="stat-value">42</div>
-        <div class="text-muted text-xs mt-1">3 Pending Approval</div>
+        <div class="stat-value">{{ $activeSellers }}</div>
+        <div class="text-muted text-xs mt-1">{{ $pendingSellers }} Pending Approval</div>
     </div>
     <div class="card admin-card">
         <div class="stat-label">Platform Gross</div>
-        <div class="stat-value text-primary">₱540k</div>
-        <div class="text-muted text-xs mt-1">Commission: ₱54k</div>
+        <div class="stat-value text-primary">&#8369;{{ number_format($platformGross, 2) }}</div>
+        <div class="text-muted text-xs mt-1">Lifetime Sales</div>
     </div>
 </div>
 
@@ -48,14 +41,51 @@
                 </tr>
             </thead>
             <tbody>
+                @forelse($recentUsers as $user)
                 <tr>
-                    <td><div class="flex align-center"><div class="avatar small">A</div> Anna M.</div></td>
-                    <td><span class="badge warning">Seller</span></td>
-                    <td>2 mins ago</td>
-                    <td><button class="btn-sm">Review</button></td>
+                    <td>
+                        <div class="flex align-center">
+                            <div class="avatar small">{{ strtoupper(substr($user->name, 0, 1)) }}</div> 
+                            {{ $user->name }}
+                        </div>
+                    </td>
+                    <td>
+                        @if($user->role == 'admin')
+                            <span class="badge" style="background:#333; color:#fff;">Admin</span>
+                        @elseif($user->role == 'seller')
+                            <span class="badge warning">Seller</span>
+                        @else
+                            <span class="badge success">Buyer</span>
+                        @endif
+                    </td>
+                    <td>{{ $user->created_at->diffForHumans() }}</td>
+                    <td><button class="btn-sm">View</button></td>
                 </tr>
+                @empty
+                <tr>
+                    <td colspan="4" class="text-center">No users found.</td>
+                </tr>
+                @endforelse
             </tbody>
         </table>
+    </div>
+
+    <div class="card">
+        <h3 class="mb-4">Pending Tasks</h3>
+        <div style="display:flex; flex-direction:column; gap:15px;">
+            @if($pendingSellers > 0)
+            <div style="padding:15px; background:#f8fafc; border-radius:8px; border-left:3px solid #eab308;">
+                <div class="font-bold text-sm">Approve Sellers</div>
+                <div class="text-xs text-muted mb-4">{{ $pendingSellers }} applications waiting</div>
+                <a href="{{ route('admin.registrations') }}" class="btn-sm">Review Now</a>
+            </div>
+            @else
+            <div style="padding:15px; background:#f0fdf4; border-radius:8px; border-left:3px solid #166534;">
+                <div class="font-bold text-sm">All Caught Up!</div>
+                <div class="text-xs text-muted">No pending actions.</div>
+            </div>
+            @endif
+        </div>
     </div>
 </div>
 @endsection

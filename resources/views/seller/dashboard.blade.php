@@ -3,55 +3,81 @@
 @section('title', 'Seller Dashboard')
 
 @section('content')
-<header class="header">
+<div class="header">
     <h1 class="page-title">Overview</h1>
     <div class="user-menu">
-        <div class="text-right">
-            <div class="font-bold text-sm">Raia's Closet</div>
+        <div class="text-right" style="margin-right: 10px;">
+            <div class="font-bold text-sm">{{ Auth::user()->shop_name ?? 'My Shop' }}</div>
             <div class="text-xs text-muted">Verified Seller</div>
         </div>
-        <div class="avatar">R</div>
+        <div class="avatar">{{ strtoupper(substr(Auth::user()->shop_name ?? 'S', 0, 1)) }}</div>
     </div>
-</header>
+</div>
 
 <div class="stats-grid">
     <div class="card">
         <div class="stat-label">Total Sales</div>
-        <div class="stat-value">₱15,200</div>
-        <div class="text-xs text-muted mt-1">↑ 12% this week</div>
+        <div class="stat-value">₱{{ number_format($totalSales, 2) }}</div>
+        <div class="text-xs text-muted mt-1">Lifetime earnings</div>
     </div>
     <div class="card">
         <div class="stat-label">Pending Orders</div>
-        <div class="stat-value text-primary">5</div>
+        <div class="stat-value text-primary">{{ $pendingCount }}</div>
         <div class="text-xs text-muted mt-1">Needs attention</div>
     </div>
     <div class="card">
-        <div class="stat-label">Shop Rating</div>
-        <div class="stat-value">4.8</div>
-        <div class="text-xs text-muted mt-1">Top Rated</div>
+        <div class="stat-label">Active Products</div>
+        <div class="stat-value">{{ $productCount }}</div>
+        <div class="text-xs text-muted mt-1">In stock</div>
     </div>
 </div>
 
 <div class="table-wrapper">
     <div class="table-header">
         <h3>Recent Orders</h3>
-        <a href="{{ route('seller.orders') }}" class="text-sm text-primary font-bold">View All</a>
+        <a href="{{ route('seller.orders') }}" class="text-sm text-primary font-bold" style="text-decoration:none;">View All</a>
     </div>
     <table>
-        <thead><tr><th>Product</th><th>Customer</th><th>Price</th><th>Status</th><th>Action</th></tr></thead>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Customer</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
         <tbody>
+            @forelse($recentOrders as $item)
             <tr>
-                <td><div class="flex align-center"><img src="{{ asset('assets/image1.png') }}" class="product-thumb"> Trousers</div></td>
-                <td>John Doe</td><td>₱150</td>
-                <td><span class="badge warning">Pending</span></td>
-                <td><button class="btn-sm" onclick="window.location.href='{{ route('seller.orders') }}'">View</button></td>
+                <td>
+                    <div class="flex align-center">
+                        <img src="{{ asset('storage/' . $item->product->image) }}" class="product-thumb" style="width:35px; height:35px; object-fit:cover; border-radius:4px; margin-right:10px;"> 
+                        {{ Str::limit($item->product->name, 20) }}
+                    </div>
+                </td>
+                <td>{{ $item->order->customer_name }}</td>
+                <td>₱{{ number_format($item->price, 0) }}</td>
+                <td>
+                    @if($item->order->status == 'pending')
+                        <span class="badge warning">Pending</span>
+                    @elseif($item->order->status == 'shipped')
+                        <span class="badge info">Shipped</span>
+                    @else
+                        <span class="badge success">Delivered</span>
+                    @endif
+                </td>
+                <td>
+                    <a href="{{ route('seller.orders') }}" class="btn-sm" style="text-decoration:none; display:inline-block;">View</a>
+                </td>
             </tr>
+            @empty
             <tr>
-                <td><div class="flex align-center"><img src="{{ asset('assets/image2.png') }}" class="product-thumb"> Tee</div></td>
-                <td>Jane Smith</td><td>₱300</td>
-                <td><span class="badge success">Shipped</span></td>
-                <td><button class="btn-sm" onclick="window.location.href='{{ route('seller.orders') }}'">View</button></td>
+                <td colspan="5" style="text-align:center; padding:30px; color:#999;">
+                    No orders yet.
+                </td>
             </tr>
+            @endforelse
         </tbody>
     </table>
 </div>
