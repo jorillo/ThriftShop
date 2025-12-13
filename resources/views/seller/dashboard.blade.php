@@ -52,9 +52,13 @@
             <tr>
                 <td>
                     <div class="flex align-center">
-                        <img src="{{ asset('storage/' . $item->product->image) }}" class="product-thumb" style="width:35px; height:35px; object-fit:cover; border-radius:4px; margin-right:10px;"> 
-                        {{ Str::limit($item->product->name, 20) }}
-                    </div>
+        <img src="{{ asset('storage/' . ($item->product?->image ?? 'default.png')) }}" 
+             class="product-thumb" 
+             style="width:35px; height:35px; object-fit:cover; border-radius:4px; margin-right:10px;"
+             alt="Product"> 
+        
+        {{ Str::limit($item->product?->name ?? 'Product Deleted', 20) }}
+    </div>
                 </td>
                 <td>{{ $item->order->customer_name }}</td>
                 <td>₱{{ number_format($item->price, 0) }}</td>

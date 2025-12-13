@@ -48,11 +48,16 @@
                 <td>#{{ $item->order->id }}</td>
                 <td>{{ $item->order->customer_name }}</td>
                 <td>
-                    <div class="flex align-center">
-                        <img src="{{ asset('storage/' . $item->product->image) }}" class="order-thumb">
-                        {{ $item->product->name }}
-                    </div>
-                </td>
+    <div class="flex align-center">
+        <img src="{{ asset('storage/' . ($item->product?->image ?? 'default-product.png')) }}" 
+             class="order-thumb"
+             alt="Product">
+             
+        <span style="margin-left: 10px;">
+            {{ $item->product?->name ?? 'Product Deleted' }}
+        </span>
+    </div>
+</td>
                 <td>₱{{ number_format($item->price, 2) }}</td>
                 
                 <td>
